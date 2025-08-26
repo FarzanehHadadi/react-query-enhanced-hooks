@@ -1,69 +1,127 @@
-# React + TypeScript + Vite
+# ⚡ React Query Enhanced Hooks
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A lightweight toolkit that extends **React Query** with production-ready hooks for cleaner, more maintainable code.  
+This package includes:
 
-Currently, two official plugins are available:
+- ✅ `useEnhancedQuery` – a smarter `useQuery` with schema validation and retry handling
+- ✅ `useMutationEnhanced` – an improved `useMutation` with success/error handling and query invalidation
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## 🚀 Why use this?
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+In large-scale applications, you often need to:
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Validate API responses (e.g., with Yup)
+- Prevent retries on validation errors
+- Standardize success/error handling
+- Show success modals or notifications
+- Invalidate queries automatically after mutations
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+Instead of repeating this logic everywhere, these hooks **abstract it into reusable utilities**.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## 📦 Installation
+
+```bash
+# clone repo
+git clone https://github.com/FarzanehHadadi/react-query-enhanced-hooks.git
+
+# move into project
+cd react-query-enhanced-hooks
+
+# install deps
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🔹 Usage
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 1. `useEnhancedQuery`
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```tsx
+import { useEnhancedQuery } from 'use-enhanced-query';
+import { userArraySchema } from './validation';
+
+const { data, error, isLoading } = useEnhancedQuery<User[]>({
+  url: '/api/users',
+  validationSchema: userArraySchema,
+});
 ```
+
+✨ Features:
+
+- Validates API response with Yup
+- Skips retries on validation errors
+- Flexible query keys with `url`, `method`, `params`, `body`, `keys`
+
+---
+
+### 2. `useMutationEnhanced`
+
+```tsx
+import { useEnhancedMutation } from 'use-enhanced-mutation';
+
+const mutation = useEnhancedMutation<CreateUserDto, User>({
+  url: '/api/users',
+  invalidateQueries: ['/api/users'],
+  onSuccess: (result) => console.log('User created:', result),
+});
+```
+
+✨ Features:
+
+- Centralized success handling (modals, callbacks)
+- Automatic query invalidation
+- Unified error handling
+
+---
+
+## 📂 Project Structure
+
+```
+react-query-enhanced-hooks/
+ ├─ src/
+ │   ├─ hooks/
+ │   │   ├─ use-enhanced-query.ts
+ │   │   └─ use-enhanced-mutation.ts
+ │   ├─ providers/
+ │   │   ├─ query-client.ts
+ │   │   └─ query-client.ts
+ │   │
+ │   ├─ utils/
+ │   │   ├─ handle-success.ts
+ │   │   └─ handle-error.ts
+ │   ├─ service/
+ │   │   └─ api-request.ts
+ │   ├─ schemas/
+ │   │   └─ user-schema.ts
+ │   └─ types/
+ │       ├─ api-types.ts
+ │       ├─ enhanced-query-types.ts
+ │       ├─ create-user-dto.ts
+ │       ├─ user-type.ts
+ │       └─ api-response-type.d.ts
+ ├─ README.md
+ └─ package.json
+```
+
+---
+
+## 🛠 Tech Stack
+
+- [React Query](https://tanstack.com/query/latest)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Yup](https://github.com/jquense/yup) (for validation)
+
+---
+
+## 🤝 Contributing
+
+Pull requests are welcome! If you find a bug or want to add a new feature, open an issue first.
+
+---
+
+## 📄 License
+
+MIT © 2025 [Farzaneh Hadadi](https://github.com/FarzanehHadadi/react-query-enhanced-hooks.git)
