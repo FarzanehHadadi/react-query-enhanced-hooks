@@ -3,7 +3,7 @@ import { useEnhancedQuery } from './hooks/use-enhanced-query';
 import { userArraySchema } from './schemas/user-schema';
 import type { ApiResponse } from './types/api-types';
 import { type CreateUserDto } from './types/create-user-dto';
-import type { User } from './types/user';
+import type { User } from './types/user-type';
 
 function App() {
   const { data, error, isLoading } = useEnhancedQuery<User[]>({
